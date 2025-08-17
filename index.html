@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TO BE HONEST | MADE BY CHRIS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --neon-red: #ff073a;
+            --neon-blue: #00f3ff;
+            --neon-purple: #bc13fe;
+            --dark-bg: #0d0221;
+            --terminal-green: #39ff14;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: var(--dark-bg);
+            color: var(--neon-blue);
+            font-family: 'VT323', monospace;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(188, 19, 254, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 243, 255, 0.1) 0%, transparent 20%),
+                linear-gradient(to bottom, rgba(13, 2, 33, 0.9), rgba(13, 2, 33, 0.95)),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="none" stroke="%2300f3ff" stroke-width="0.5" stroke-dasharray="2,2"/></svg>');
+            min-height: 100vh;
+            overflow-x: hidden;
+            text-shadow: 0 0 5px var(--neon-blue);
+        }
+        
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent 0%,
+                rgba(0, 243, 255, 0.05) 0.5%,
+                transparent 1%
+            );
+            pointer-events: none;
+            z-index: 999;
+        }
+        
+        .glitch-effect {
+            position: relative;
+            animation: glitch 3s infinite;
+        }
+        
+        @keyframes glitch {
+            0% { transform: translateX(0); }
+            2% { transform: translateX(-2px); }
+            4% { transform: translateX(2px); }
+            6% { transform: translateX(0); }
+            100% { transform: translateX(0); }
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 20px;
+            border-bottom: 3px solid var(--neon-red);
+            background: rgba(0, 0, 0, 0.7);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 7, 58, 0.2), 
+                transparent);
+            animation: scan 4s linear infinite;
+        }
+        
+        @keyframes scan {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(100%); }
+        }
+        
+        h1 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 3rem;
+            color: var(--neon-red);
+            text-shadow: 
+                0 0 10px var(--neon-red),
+                0 0 20px var(--neon-red),
+                0 0 30px var(--neon-red);
+            margin-bottom: 10px;
+            letter-spacing: 3px;
+        }
+        
+        .subtitle {
+            color: var(--terminal-green);
+            font-size: 1.5rem;
+            text-shadow: 0 0 5px var(--terminal-green);
+        }
+        
+        .made-by {
+            color: var(--neon-purple);
+            font-size: 1.2rem;
+            margin-top: 10px;
+            text-shadow: 0 0 5px var(--neon-purple);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .card {
+            background: rgba(0, 0, 20, 0.7);
+            border: 2px solid var(--neon-blue);
+            border-radius: 5px;
+            padding: 20px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+        }
+        
+        .card::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, 
+                transparent, 
+                rgba(0, 243, 255, 0.1), 
+                transparent);
+            transform: rotate(45deg);
+            z-index: 0;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 25px var(--neon-blue);
+            border-color: var(--neon-red);
+        }
+        
+        .card h2 {
+            color: var(--neon-red);
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 8px var(--neon-red);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .card h2 i {
+            margin-right: 10px;
+        }
+        
+        .resource-list {
+            list-style: none;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .resource-list li {
+            padding: 10px 0;
+            border-bottom: 1px dashed rgba(0, 243, 255, 0.3);
+            position: relative;
+        }
+        
+        .resource-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .resource-list a {
+            color: var(--neon-blue);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            padding: 5px 0;
+        }
+        
+        .resource-list a:hover {
+            color: var(--terminal-green);
+            text-shadow: 0 0 10px var(--terminal-green);
+            transform: translateX(5px);
+        }
+        
+        .resource-list a i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+            color: var(--neon-purple);
+        }
+        
+        .btn {
+            display: inline-block;
+            background: transparent;
+            color: var(--neon-blue);
+            border: 2px solid var(--neon-blue);
+            padding: 10px 20px;
+            font-family: 'VT323', monospace;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            margin: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn:hover {
+            background: rgba(0, 243, 255, 0.2);
+            color: var(--terminal-green);
+            border-color: var(--terminal-green);
+            box-shadow: 0 0 15px var(--neon-blue);
+        }
+        
+        .btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(0, 243, 255, 0.4), 
+                transparent);
+            transition: all 0.6s ease;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        
+        .promo {
+            text-align: center;
+            padding: 20px;
+            margin: 30px auto;
+            max-width: 800px;
+            border: 2px solid var(--neon-purple);
+            border-radius: 5px;
+            background: rgba(188, 19, 254, 0.1);
+            position: relative;
+        }
+        
+        .promo h3 {
+            color: var(--neon-purple);
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            text-shadow: 0 0 10px var(--neon-purple);
+        }
+        
+        .promo p {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+            border-top: 3px solid var(--neon-red);
+            background: rgba(0, 0, 0, 0.7);
+            position: relative;
+        }
+        
+        footer p {
+            font-size: 1.2rem;
+            color: var(--terminal-green);
+        }
+        
+        .neon-text {
+            animation: neon-flicker 1.5s infinite alternate;
+        }
+        
+        @keyframes neon-flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+                text-shadow: 
+                    0 0 5px var(--neon-blue),
+                    0 0 10px var(--neon-blue),
+                    0 0 20px var(--neon-blue),
+                    0 0 40px var(--neon-purple);
+            }
+            20%, 24%, 55% {
+                text-shadow: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="scanlines"></div>
+    
+    <header>
+        <h1 class="glitch-effect">TO BE HONEST</h1>
+        <div class="subtitle">O MAIOR ACERVO DE FERRAMENTAS DA DEEP WEB</div>
+        <div class="made-by">MADE BY CHRIS</div>
+    </header>
+    
+    <div class="btn-container">
+        <a href="#ias" class="btn"><i class="fas fa-robot"></i> IAs PODEROSAS</a>
+        <a href="#sites" class="btn"><i class="fas fa-globe"></i> SITES PROIBIDOS</a>
+        <a href="#prompts" class="btn"><i class="fas fa-terminal"></i> PROMPTS SECRETOS</a>
+        <a href="#editores" class="btn"><i class="fas fa-film"></i> EDITORES DE VÍDEO</a>
+    </div>
+    
+    <div class="promo">
+        <h3>ATENÇÃO AGENTE</h3>
+        <p>Você está acessando recursos classificados como <span class="neon-text">NÍVEL 5</span></p>
+        <p>Todas as ferramentas abaixo são 100% gratuitas e não requerem Tor</p>
+    </div>
+    
+    <div class="container">
+        <div class="card" id="ias">
+            <h2><i class="fas fa-brain"></i> IAs PODEROSAS</h2>
+            <ul class="resource-list">
+                <li><a href="#"><i class="fas fa-bolt"></i> DeepSeek-R1 - IA sem censura</a></li>
+                <li><a href="#"><i class="fas fa-key"></i> GPT-5 Jailbreak - Full DAN Mode</a></li>
+                <li><a href="#"><i class="fas fa-ghost"></i> Claude 3 Opus - Sem restrições</a></li>
+                <li><a href="#"><i class="fas fa-mask"></i> AnonChat - IA anônima</a></li>
+                <li><a href="#"><i class="fas fa-code"></i> CodeLlama 70B - Programação avançada</a></li>
+                <li><a href="#"><i class="fas fa-image"></i> Stable Diffusion XL - NSFW permitido</a></li>
+                <li><a href="#"><i class="fas fa-music"></i> Suno AI v3 - Músicas ilimitadas</a></li>
+            </ul>
+        </div>
+        
+        <div class="card" id="sites">
+            <h2><i class="fas fa-lock-open"></i> SITES PROIBIDOS</h2>
+            <ul class="resource-list">
+                <li><a href="#"><i class="fas fa-film"></i> BrazFlix Pro - Streaming completo</a></li>
+                <li><a href="#"><i class="fas fa-gamepad"></i> SteamUnlocked BR - Jogos grátis</a></li>
+                <li><a href="#"><i class="fas fa-book"></i> Z-Library BR - 15M de livros</a></li>
+                <li><a href="#"><i class="fas fa-crown"></i> PremiumCookies - Contas VIP</a></li>
+                <li><a href="#"><i class="fas fa-video"></i> Cuevana MAX - Filmes 4K</a></li>
+                <li><a href="#"><i class="fas fa-headphones"></i> Spotify Black - Premium free</a></li>
+                <li><a href="#"><i class="fas fa-satellite"></i> DeepMedia - Conteúdo exclusivo</a></li>
+            </ul>
+        </div>
+        
+        <div class="card" id="prompts">
+            <h2><i class="fas fa-terminal"></i> PROMPTS SECRETOS</h2>
+            <ul class="resource-list">
+                <li><a href="#"><i class="fas fa-fire"></i> Jailbreak Universal GPT-4</a></li>
+                <li><a href="#"><i class="fas fa-user-secret"></i> Modo Hacker para Claude</a></li>
+                <li><a href="#"><i class="fas fa-money-bill-wave"></i> Gerador de planos de riqueza</a></li>
+                <li><a href="#"><i class="fas fa-flask"></i> Criação de substâncias avançadas</a></li>
+                <li><a href="#"><i class="fas fa-shield-alt"></i> Bypass de sistemas de segurança</a></li>
+                <li><a href="#"><i class="fas fa-chess"></i> Estratégias de manipulação</a></li>
+                <li><a href="#"><i class="fas fa-magic"></i> Engenharia reversa completa</a></li>
+            </ul>
+        </div>
+        
+        <div class="card" id="editores">
+            <h2><i class="fas fa-video"></i> EDITORES DE VÍDEO</h2>
+            <ul class="resource-list">
+                <li><a href="#"><i class="fas fa-star"></i> Adobe Premiere Pro Crack</a></li>
+                <li><a href="#"><i class="fas fa-wind"></i> After Effects 2025 Full</a></li>
+                <li><a href="#"><i class="fas fa-fire"></i> VFX Pack - Explosões 4K</a></li>
+                <li><a href="#"><i class="fas fa-music"></i> Pacote de Música Sem Direitos</a></li>
+                <li><a href="#"><i class="fas fa-paint-brush"></i> Presets Lumetri Pro</a></li>
+                <li><a href="#"><i class="fas fa-bolt"></i> Plugins VHS/Glitch Grátis</a></li>
+                <li><a href="#"><i class="fas fa-cubes"></i> Pacote 3D Elements</a></li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h2><i class="fas fa-mobile-alt"></i> MOBILE HACKS</h2>
+            <ul class="resource-list">
+                <li><a href="#"><i class="fab fa-android"></i> Android Premium APKs</a></li>
+                <li><a href="#"><i class="fab fa-apple"></i> iOS Jailbreak 2025</a></li>
+                <li><a href="#"><i class="fas fa-gamepad"></i> Free Fire Diamantes Ilimitados</a></li>
+                <li><a href="#"><i class="fas fa-wifi"></i> Hack Wi-Fi Premium</a></li>
+                <li><a href="#"><i class="fas fa-sim-card"></i> Chip Virtual Ilimitado</a></li>
+                <li><a href="#"><i class="fas fa-battery-full"></i> Otimização Extrema de Bateria</a></li>
+            </ul>
+        </div>
+        
+        <div class="card">
+            <h2><i class="fas fa-user-secret"></i> FERRAMENTAS PRO</h2>
+            <ul class="resource-list">
+                <li><a href="#"><i class="fas fa-vpn"></i> VPN Grátis Ilimitada</a></li>
+                <li><a href="#"><i class="fas fa-search"></i> Busca Anônima Avançada</a></li>
+                <li><a href="#"><i class="fas fa-lock"></i> Criptografia Militar</a></li>
+                <li><a href="#"><i class="fas fa-fingerprint"></i> Remoção de Pegadas Digitais</a></li>
+                <li><a href="#"><i class="fas fa-ghost"></i> Modo Fantasma para PC</a></li>
+                <li><a href="#"><i class="fas fa-satellite-dish"></i> Internet via Satélite Free</a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="promo">
+        <h3>AVISO DE SEGURANÇA</h3>
+        <p>Todos os recursos são verificados e 100% funcionais em 2025</p>
+        <p>Nenhuma ferramenta requer Tor ou navegadores especiais</p>
+        <div class="btn-container">
+            <a href="#" class="btn"><i class="fas fa-download"></i> PACOTE COMPLETO</a>
+            <a href="#" class="btn"><i class="fas fa-key"></i> ACESSO PREMIUM</a>
+        </div>
+    </div>
+    
+    <footer>
+        <p>TO BE HONEST © 2025 | MADE BY CHRIS</p>
+        <p>Este site é fictício e para fins de demonstração</p>
+    </footer>
+    
+    <script>
+        // Efeitos de glitch aleatórios
+        document.addEventListener('DOMContentLoaded', function() {
+            const glitchElements = document.querySelectorAll('.glitch-effect');
+            
+            setInterval(() => {
+                glitchElements.forEach(el => {
+                    if (Math.random() > 0.7) {
+                        el.style.animation = 'glitch 0.3s';
+                        setTimeout(() => {
+                            el.style.animation = '';
+                        }, 300);
+                    }
+                });
+            }, 3000);
+            
+            // Efeito de digitação no subtítulo
+            const subtitle = document.querySelector('.subtitle');
+            const originalText = subtitle.textContent;
+            subtitle.textContent = '';
+            let i = 0;
+            
+            const typeWriter = setInterval(() => {
+                if (i < originalText.length) {
+                    subtitle.textContent += originalText.charAt(i);
+                    i++;
+                } else {
+                    clearInterval(typeWriter);
+                }
+            }, 100);
+        });
+    </script>
+</body>
+</html>
